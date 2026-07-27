@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Add Attachment
+{% endblock %}
+
+
+{% block content %}
+
+
+<h1>
+    Add File to {{ note.title }}
+</h1>
+
+
+
+<div class="profile-box">
+
+
+    <form
+        method="post"
+        enctype="multipart/form-data"
+    >
+
+
+        {% csrf_token %}
+
+
+        {{ form.as_p }}
+
+
+
+        <button type="submit">
+            Upload File
+        </button>
+
+
+    </form>
+
+
+</div>
+
+
+
+<div class="card-actions">
+
+
+    <a href="{% url 'note_detail' note.id %}">
+        ← Back to Note
+    </a>
+
+
+</div>
+
+
+
+{% endblock %}
