@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Edit Profile
+{% endblock %}
+
+
+{% block content %}
+
+
+<h1>
+    Edit Profile
+</h1>
+
+
+
+<div class="profile-box">
+
+
+    <form method="post">
+
+        {% csrf_token %}
+
+
+        {{ form.as_p }}
+
+
+
+        <button type="submit">
+            Save Changes
+        </button>
+
+
+    </form>
+
+
+</div>
+
+
+
+<div class="card-actions">
+
+
+    <a href="{% url 'profile' %}">
+        ← Back to Profile
+    </a>
+
+
+</div>
+
+
+
+{% endblock %}
