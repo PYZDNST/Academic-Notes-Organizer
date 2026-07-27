@@ -1,0 +1,386 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Home
+{% endblock %}
+
+
+{% block content %}
+
+
+
+<div class="courses-header">
+
+    <h2>
+        My Courses
+    </h2>
+
+
+    <button id="new-course-btn">
+        + New Course
+    </button>
+
+
+</div>
+
+
+
+
+
+<div
+    id="new-course-form"
+    class="course-form-hidden"
+>
+
+
+    <form method="post">
+
+
+        {% csrf_token %}
+
+
+        {{ form.as_p }}
+
+
+
+        <div class="course-form-actions">
+
+
+            <button
+                type="button"
+                id="close-course-form"
+            >
+                ✕
+            </button>
+
+
+
+            <button type="submit">
+                Create Course
+            </button>
+
+
+        </div>
+
+
+    </form>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+{% if query %}
+
+
+<div class="search-results">
+
+
+    <h2>
+        Search Results
+    </h2>
+
+
+
+
+
+    {% if course_results %}
+
+
+    <h3>
+        Courses
+    </h3>
+
+
+
+    {% for course in course_results %}
+
+
+
+    <div class="card">
+
+
+        <div class="course-row">
+
+
+            <a
+                class="course-link"
+                href="{% url 'course_detail' course.id %}"
+            >
+
+                📁 {{ course.title }}
+
+            </a>
+
+
+
+        </div>
+
+
+    </div>
+
+
+
+    {% endfor %}
+
+
+    {% endif %}
+
+
+
+
+
+
+
+
+
+    {% if note_results %}
+
+
+    <h3>
+        Notes
+    </h3>
+
+
+
+
+
+    {% for note in note_results %}
+
+
+
+    <div class="card">
+
+
+        <a
+            class="note-link"
+            href="{% url 'note_detail' note.id %}"
+        >
+
+            📄 {{ note.title }}
+
+        </a>
+
+
+
+        <p>
+
+            Course:
+
+            <strong>
+                {{ note.course.title }}
+            </strong>
+
+        </p>
+
+
+    </div>
+
+
+
+    {% endfor %}
+
+
+
+
+
+
+    {% endif %}
+
+
+
+</div>
+
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+
+<hr>
+
+
+
+
+
+
+
+
+
+<div class="courses-list">
+
+
+
+{% for course in courses %}
+
+
+
+
+
+<div class="course-card">
+
+
+
+
+
+    <div class="course-row">
+
+
+
+
+
+        <span
+            class="toggle-arrow"
+            data-course="{{ course.id }}"
+        >
+
+            ▶
+
+        </span>
+
+
+
+
+
+
+        <a
+            class="course-link"
+            href="{% url 'course_detail' course.id %}"
+        >
+
+            📁 {{ course.title }}
+
+        </a>
+
+
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+    <div
+        class="course-notes notes-hidden"
+        id="notes-{{ course.id }}"
+    >
+
+
+
+
+
+
+        {% for note in course.notes.all %}
+
+
+
+
+
+        <div class="note-row">
+
+
+
+            <a
+                class="note-link"
+                href="{% url 'note_detail' note.id %}"
+            >
+
+                📄 {{ note.title }}
+
+            </a>
+
+
+
+        </div>
+
+
+
+
+
+        {% empty %}
+
+
+
+
+
+        <div class="explorer-empty">
+
+            No courses have been added yet.
+
+        </div>
+
+
+
+
+
+        {% endfor %}
+
+
+
+
+
+    </div>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+{% empty %}
+
+
+
+
+
+<div class="card">
+
+    No courses have been added yet.
+
+</div>
+
+
+
+
+
+{% endfor %}
+
+
+
+
+
+</div>
+
+
+
+
+
+
+{% endblock %}

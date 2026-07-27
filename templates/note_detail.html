@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+{{ note.title }}
+{% endblock %}
+
+
+{% block content %}
+
+
+<h1>
+    {{ note.title }}
+</h1>
+
+
+<hr>
+
+
+<h2>
+    Description
+</h2>
+
+
+<div class="info-box">
+
+    {% if note.description %}
+
+        <p>
+            {{ note.description }}
+        </p>
+
+    {% else %}
+
+        <p>
+            No description provided.
+        </p>
+
+    {% endif %}
+
+</div>
+
+
+
+<hr>
+
+
+
+<h2>
+    Content
+</h2>
+
+
+<div class="info-box">
+
+    <p>
+        {{ note.content }}
+    </p>
+
+</div>
+
+
+
+<hr>
+
+
+
+<h2>
+    Attachments
+</h2>
+
+
+
+{% for attachment in note.attachments.all %}
+
+
+<div class="card">
+
+
+    <div class="card-title">
+
+        {{ attachment.file.name }}
+
+    </div>
+
+
+    <div class="card-actions">
+
+
+        <a href="{{ attachment.file.url }}">
+            Open File
+        </a>
+
+
+        |
+
+
+        <form
+            method="post"
+            action="{% url 'delete_attachment' attachment.id %}"
+            style="display:inline;"
+            onsubmit="return confirm('Are you sure you want to delete this file?');"
+        >
+
+
+            {% csrf_token %}
+
+
+            <button type="submit">
+                Remove
+            </button>
+
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+
+{% empty %}
+
+
+<div class="info-box">
+
+    No files attached.
+
+</div>
+
+
+{% endfor %}
+
+
+
+<br>
+
+
+
+<a href="{% url 'add_attachment' note.id %}">
+    Add File
+</a>
+
+
+
+<hr>
+
+
+
+<div class="card-actions">
+
+
+    <a href="{% url 'edit_note' note.id %}">
+        Edit Note
+    </a>
+
+
+
+    |
+
+
+
+    <form
+        method="post"
+        action="{% url 'delete_note' note.id %}"
+        style="display:inline;"
+        onsubmit="return confirm('Are you sure you want to delete this note?');"
+    >
+
+
+        {% csrf_token %}
+
+
+        <button type="submit">
+            Delete Note
+        </button>
+
+
+    </form>
+
+
+
+</div>
+
+
+
+<br>
+
+
+
+<a href="{% url 'course_detail' note.course.id %}">
+    ← Back to Course
+</a>
+
+
+{% endblock %}

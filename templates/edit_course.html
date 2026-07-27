@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Edit Course
+{% endblock %}
+
+
+{% block content %}
+
+
+<h1>
+    Edit Course
+</h1>
+
+
+
+<div class="profile-box">
+
+
+    <form method="post">
+
+        {% csrf_token %}
+
+
+        {{ form.as_p }}
+
+
+
+        <button type="submit">
+            Save Changes
+        </button>
+
+
+    </form>
+
+
+</div>
+
+
+
+<div class="card-actions">
+
+
+    <a href="{% url 'course_detail' form.instance.id %}">
+        ← Back to Course
+    </a>
+
+
+</div>
+
+
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Add Note
+{% endblock %}
+
+
+{% block content %}
+
+
+<h1>
+    Add Note to {{ course.title }}
+</h1>
+
+
+
+<div class="profile-box">
+
+
+    <form 
+        method="post"
+        enctype="multipart/form-data"
+    >
+
+
+        {% csrf_token %}
+
+
+        {{ form.as_p }}
+
+
+
+        <button type="submit">
+            Save Note
+        </button>
+
+
+    </form>
+
+
+</div>
+
+
+
+<div class="card-actions">
+
+
+    <a href="{% url 'course_detail' course.id %}">
+        ← Back to Course
+    </a>
+
+
+</div>
+
+
+
+{% endblock %}
