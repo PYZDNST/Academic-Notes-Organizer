@@ -1,0 +1,541 @@
+body {
+
+    background-color: #1a1a1a;
+
+    color: #ffffff;
+
+    font-family: Arial, sans-serif;
+
+    margin: 30px;
+
+}
+
+
+
+h1,
+h2,
+h3 {
+
+    color: #ffffff;
+
+    margin-bottom: 15px;
+
+}
+
+
+
+a {
+
+    color: #7B4AB8;
+
+    text-decoration: none;
+
+}
+
+
+
+a:hover {
+
+    color: #9A6BDB;
+
+}
+
+
+
+
+
+
+/* Buttons */
+
+
+button {
+
+    background-color: #7B4AB8;
+
+    color: #ffffff;
+
+    border: none;
+
+    padding: 8px 15px;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+
+
+button:hover {
+
+    background-color: #9A6BDB;
+
+}
+
+
+
+
+
+
+/* Inputs */
+
+
+input,
+textarea,
+select {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    background-color: #292929;
+
+    color: #ffffff;
+
+    border: 1px solid #444444;
+
+    padding: 10px;
+
+    border-radius: 6px;
+
+    margin-top: 5px;
+
+}
+
+
+
+
+
+
+
+
+/* Header */
+
+
+.header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 25px;
+
+}
+
+
+
+.logo h1 {
+
+    margin: 0;
+
+}
+
+
+
+.header-search {
+
+    flex: 1;
+
+    margin: 0 40px;
+
+}
+
+
+
+.header-search input {
+
+    width: 100%;
+
+}
+
+
+
+.nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+}
+
+
+
+.nav-links a {
+
+    color: #ffffff;
+
+}
+
+
+
+.nav-links a:hover {
+
+    color: #7B4AB8;
+
+}
+
+
+
+.nav-links form {
+
+    background: transparent;
+
+    padding: 0;
+
+    margin: 0;
+
+}
+
+
+
+
+
+
+
+/* General Card */
+
+
+.card {
+
+    background-color: #222222;
+
+    padding: 14px;
+
+    border-radius: 8px;
+
+    margin-bottom: 15px;
+
+    border-left: 4px solid #7B4AB8;
+
+}
+
+
+
+
+
+
+
+
+/* Search Results */
+
+
+.search-results {
+
+    background-color: #242424;
+
+    border: 1px solid #3b3b3b;
+
+    border-left: 4px solid #7B4AB8;
+
+    padding: 18px;
+
+    border-radius: 10px;
+
+    margin-bottom: 25px;
+
+}
+
+
+
+
+
+
+
+
+/* Course Header */
+
+
+.courses-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 18px;
+
+}
+
+
+
+
+
+
+
+
+/* New Course Form */
+
+
+.course-form-hidden {
+
+    display: none;
+
+}
+
+
+
+.course-form-visible {
+
+    display: block;
+
+}
+
+
+
+.course-form-actions {
+
+    display: flex;
+
+    gap: 12px;
+
+}
+
+
+
+
+
+
+
+
+/* Courses */
+
+
+.courses-list {
+
+    margin-top: 10px;
+
+}
+
+
+
+.course-card {
+
+    background-color: #222222;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    margin-bottom: 15px;
+
+    border-left: 4px solid #7B4AB8;
+
+}
+
+
+
+.course-row {
+
+    display: flex;
+
+    align-items: center;
+
+}
+
+
+
+
+
+
+
+
+/* Expand Arrow */
+
+
+.toggle-arrow {
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    margin-right: 12px;
+
+    transition: 0.2s;
+
+}
+
+
+
+.toggle-arrow:hover {
+
+    color: red;
+
+}
+
+
+
+
+
+
+
+
+/* Course Name */
+
+
+.course-link {
+
+    color: #ffffff;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    margin-left: 5px;
+
+    transition: 0.2s;
+
+}
+
+
+
+.course-link:hover {
+
+    color: #9A6BDB;
+
+}
+
+
+
+
+
+
+
+
+/* Notes */
+
+
+.course-notes {
+
+    margin-left: 28px;
+
+    margin-top: 12px;
+
+    padding-left: 12px;
+
+    border-left: 2px solid #3a3a3a;
+
+}
+
+
+
+.note-row {
+
+    margin-bottom: 8px;
+
+}
+
+
+
+.note-link {
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    transition: 0.2s;
+
+}
+
+
+
+.note-link:hover {
+
+    color: #F2C94C;
+
+}
+
+
+
+
+
+
+.notes-hidden {
+
+    display: none;
+
+}
+
+
+
+.explorer-empty {
+
+    color: #aaaaaa;
+
+    font-size: 13px;
+
+}
+
+
+
+
+
+
+
+
+/* Profile */
+
+
+.info-box {
+
+    background-color: #222222;
+
+    padding: 18px;
+
+    border-radius: 10px;
+
+}
+
+
+
+.profile-box {
+
+    background-color: #222222;
+
+    padding: 22px;
+
+    border-radius: 10px;
+
+}
+
+
+
+.profile-layout {
+
+    display: flex;
+
+    gap: 25px;
+
+}
+
+
+
+.profile-layout > div {
+
+    flex: 1;
+
+}
+
+
+
+.profile-section {
+
+    background-color: #292929;
+
+    padding: 18px;
+
+    border-radius: 10px;
+
+    border: 1px solid #3b3b3b;
+
+    border-left: 4px solid #7B4AB8;
+
+}

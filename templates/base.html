@@ -1,0 +1,113 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>
+
+        {% block title %}
+        Academic Notes Organizer
+        {% endblock %}
+
+    </title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <div class="header">
+
+        <div class="logo">
+
+            <h1>
+                Academic Notes Organizer
+            </h1>
+
+        </div>
+
+
+        {% if request.user.is_authenticated %}
+
+            <div class="header-search">
+
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="🔍 Search courses and notes..."
+                    autocomplete="off"
+                >
+
+
+                <div
+                    id="search-results-box"
+                    class="live-search-results"
+                >
+
+                </div>
+
+
+            </div>
+
+
+            <div class="nav-links">
+
+                <a href="{% url 'home' %}">
+                    Home
+                </a>
+
+                <a href="{% url 'profile' %}">
+                    Profile
+                </a>
+
+                <form
+                    method="post"
+                    action="{% url 'logout' %}"
+                >
+
+                    {% csrf_token %}
+
+                    <button type="submit">
+                        Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% else %}
+
+            <div class="nav-links">
+
+                <a href="{% url 'login' %}">
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}">
+                    Register
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <hr>
+
+
+    {% block content %}
+
+    {% endblock %}
+
+
+
+    <script src="{% static 'js/live_search.js' %}"></script>
+
+
+</body>
+
+</html>
